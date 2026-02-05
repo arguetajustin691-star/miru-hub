@@ -1,0 +1,43 @@
+miru.lua
+--==================================================
+--================ CONFIG SAVE =====================
+--==================================================
+
+local CONFIG_FILE = "miru_hub_config.json"
+
+local HttpService = game:GetService("HttpService")
+
+local function SaveConfig()
+	if not writefile then return end
+
+	local data = {
+		ANTI_RAGDOLL = ENABLE_ANTI_RAGDOLL,
+		ANTI_ITEM = ENABLE_ANTI_ITEM,
+		AUTO_BRAINROT = ENABLE_AUTO_BRAINROT,
+		SPINBOT = ENABLE_SPINBOT,
+		SPIN_SPEED = SPIN_SPEED,
+		SPEED = ENABLE_SPEED,
+		WALK_SPEED = WALK_SPEED
+	}
+
+	writefile(CONFIG_FILE, HttpService:JSONEncode(data))
+end
+
+local function LoadConfig()
+	if not readfile or not isfile then return end
+	if not isfile(CONFIG_FILE) then return end
+
+	local data = HttpService:JSONDecode(readfile(CONFIG_FILE))
+
+	ENABLE_ANTI_RAGDOLL = data.ANTI_RAGDOLL or false
+	ENABLE_ANTI_ITEM = data.ANTI_ITEM or false
+	ENABLE_AUTO_BRAINROT = data.AUTO_BRAINROT or false
+	ENABLE_SPINBOT = data.SPINBOT or false
+	ENABLE_SPEED = data.SPEED or false
+
+	SPIN_SPEED = data.SPIN_SPEED or SPIN_SPEED
+	WALK_SPEED = math.max(29, data.WALK_SPEED or WALK_SPEED)
+end
+
+-- Auto load on execute
+pcall(LoadConfig
